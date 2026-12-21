@@ -1,0 +1,24 @@
+
+domains
+    day = symbol
+    subject = symbol
+    faculty = symbol
+    room = symbol
+
+predicates
+    timetable(day, subject, faculty, room)
+
+clauses
+    timetable("Monday", "AI", "Dr_Ravi", "Room101").
+    timetable("Tuesday", "Java", "Dr_Amit", "Room102").
+    timetable("Wednesday", "Python", "Dr_Priya", "Room103").
+    timetable("Thursday", "DSA", "Dr_Rahul", "Room104").
+    timetable("Friday", "DBMS", "Dr_Neha", "Room105").
+
+goal
+    timetable("Monday", Subject, Faculty, Room),
+    write("Subject = ", Subject),
+    nl,
+    write("Faculty = ", Faculty),
+    nl,
+    write("Room = ", Room).
