@@ -1,0 +1,40 @@
+
+domains
+    number = integer
+
+predicates
+    value(number, number)
+    annealing(number, number, number)
+    random_step(number, number)
+
+clauses
+    % Objective function
+    value(X, Y) :-
+        Y = 25 - (X - 5) * (X - 5).
+
+    % Generate a neighboring state
+    random_step(X, N) :-
+        N = X + 1.
+
+    % Simulated annealing
+    annealing(X, T, Best) :-
+        value(X, Y),
+        write("Current X = ", X),
+        write(" Value = ", Y),
+        nl,
+        (
+            T <= 0 ->
+            write("Best Solution = ", Best)
+            ;
+            random_step(X, N),
+            value(N, NY),
+            (
+                NY > Y ->
+                annealing(N, T - 1, N)
+                ;
+                annealing(X, T - 1, Best)
+            )
+        ).
+
+goal
+    annealing(0, 10, 0).
