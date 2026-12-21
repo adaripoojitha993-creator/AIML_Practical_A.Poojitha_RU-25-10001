@@ -1,0 +1,16 @@
+
+# Student Exam Performance Prediction
+
+# Take student details
+attendance = float(input("Enter attendance percentage: "))
+marks = float(input("Enter internal assessment marks (out of 40): "))
+
+# Prediction using rules
+if attendance >= 75 and marks >= 20:
+    print("Prediction: Student is likely to PASS")
+
+elif attendance >= 75 and marks >= 15:
+    print("Prediction: Student needs improvement")
+
+else:
+    print("Prediction: Student is at risk of FAILING")
