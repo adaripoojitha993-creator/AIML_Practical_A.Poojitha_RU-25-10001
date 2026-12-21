@@ -1,0 +1,31 @@
+
+# Naive Bayes Classifier
+
+from sklearn.naive_bayes import GaussianNB
+
+# Dataset: [Study Hours, Attendance]
+X = [
+    [2, 50],
+    [3, 60],
+    [5, 75],
+    [6, 80],
+    [8, 90],
+    [9, 95]
+]
+
+# 0 = Fail, 1 = Pass
+y = [0, 0, 0, 1, 1, 1]
+
+# Create and train model
+model = GaussianNB()
+model.fit(X, y)
+
+# Predict result for a new student
+new_student = [[7, 85]]
+
+prediction = model.predict(new_student)
+probability = model.predict_proba(new_student)
+
+print("Prediction:", "Pass" if prediction[0] == 1 else "Fail")
+print("Probability of Fail:", round(probability[0][0], 2))
+print("Probability of Pass:", round(probability[0][1], 2))
