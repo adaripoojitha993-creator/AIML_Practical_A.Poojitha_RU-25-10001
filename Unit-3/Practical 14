@@ -1,0 +1,22 @@
+
+# University Course Advisory System
+
+# Available courses and required interests
+courses = {
+    "Artificial Intelligence": ["AI", "Python"],
+    "Machine Learning": ["AI", "Python", "Maths"],
+    "Web Development": ["Web", "JavaScript"],
+    "Data Science": ["Python", "Maths"],
+    "Cyber Security": ["Security", "Networking"]
+}
+
+# Student interests
+interests = ["AI", "Python", "Maths"]
+
+print("Student Interests:", interests)
+print("\nRecommended Courses:")
+
+# Recommend courses
+for course, skills in courses.items():
+    if any(skill in interests for skill in skills):
+        print("-", course)
