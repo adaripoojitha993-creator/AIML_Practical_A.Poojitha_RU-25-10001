@@ -1,0 +1,47 @@
+
+domains
+    node = symbol
+
+predicates
+    edge(node, node, integer)
+    heuristic(node, integer)
+    astar(node, node, integer, integer)
+
+clauses
+    % Graph edges with costs
+    edge("A", "B", 2).
+    edge("A", "C", 4).
+    edge("B", "D", 3).
+    edge("B", "E", 5).
+    edge("C", "F", 2).
+    edge("D", "G", 2).
+    edge("E", "G", 1).
+    edge("F", "G", 3).
+
+    % Heuristic values
+    heuristic("A", 6).
+    heuristic("B", 4).
+    heuristic("C", 3).
+    heuristic("D", 2).
+    heuristic("E", 1).
+    heuristic("F", 2).
+    heuristic("G", 0).
+
+    % A* search
+    astar(Goal, Goal, Cost, _) :-
+        write("Goal Found"),
+        nl,
+        write("Total Cost = ", Cost).
+
+    astar(Current, Goal, Cost, _) :-
+        edge(Current, Next, C),
+        NewCost = Cost + C,
+        heuristic(Next, H),
+        F = NewCost + H,
+        write("Node = ", Next),
+        write(" F = ", F),
+        nl,
+        astar(Next, Goal, NewCost, H).
+
+goal
+    astar("A", "G", 0, 0).
