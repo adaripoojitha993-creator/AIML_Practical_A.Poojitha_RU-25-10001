@@ -1,0 +1,40 @@
+
+# Bayesian Network - Burglary Alarm Problem
+
+# Prior probabilities
+P_B = 0.001
+P_E = 0.002
+
+# Alarm probability table: P(A | B, E)
+alarm = {
+    (True, True): 0.95,
+    (True, False): 0.94,
+    (False, True): 0.29,
+    (False, False): 0.001
+}
+
+# Probability of calls given alarm
+P_J_A = 0.90
+P_M_A = 0.70
+
+# Calculate joint probability
+def joint_probability(B, E, A, J, M):
+    p_b = P_B if B else 1 - P_B
+    p_e = P_E if E else 1 - P_E
+
+    p_a = alarm[(B, E)] if A else 1 - alarm[(B, E)]
+
+    p_j = P_J_A if A and J else (
+        1 - P_J_A if A else 0.05 if J else 0.95
+    )
+
+    p_m = P_M_A if A and M else (
+        1 - P_M_A if A else 0.01 if M else 0.99
+    )
+
+    return p_b * p_e * p_a * p_j * p_m
+
+# Example joint probability
+result = joint_probability(True, False, True, True, True)
+
+print("Joint Probability:", round(result, 8))
