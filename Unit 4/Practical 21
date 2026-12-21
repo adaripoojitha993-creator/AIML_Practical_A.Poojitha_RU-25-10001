@@ -1,0 +1,20 @@
+
+# Uncertain Reasoning using Confidence Factors
+
+# Confidence values of two rules
+cf1 = 0.80
+cf2 = 0.60
+
+# Combine confidence factors
+combined_cf = cf1 + cf2 * (1 - cf1)
+
+print("Confidence Factor 1:", cf1)
+print("Confidence Factor 2:", cf2)
+
+print("Combined Confidence Factor:", round(combined_cf, 2))
+
+# Display result
+if combined_cf >= 0.70:
+    print("Decision: High Confidence")
+else:
+    print("Decision: Low Confidence")
