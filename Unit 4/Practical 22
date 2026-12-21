@@ -1,0 +1,54 @@
+
+# Weather Prediction using Bayesian Reasoning
+
+# Prior probabilities
+weather = {
+    "Sunny": 0.4,
+    "Rainy": 0.4,
+    "Cloudy": 0.2
+}
+
+# Conditional probabilities
+humidity = {
+    "Sunny": 0.2,
+    "Rainy": 0.8,
+    "Cloudy": 0.6
+}
+
+temperature = {
+    "Sunny": 0.8,
+    "Rainy": 0.4,
+    "Cloudy": 0.5
+}
+
+# Observations
+observed_humidity = "High"
+observed_temperature = "High"
+
+# Calculate probability scores
+scores = {}
+
+for condition in weather:
+    score = weather[condition]
+
+    if observed_humidity == "High":
+        score *= humidity[condition]
+
+    if observed_temperature == "High":
+        score *= temperature[condition]
+
+    scores[condition] = score
+
+# Normalize probabilities
+total = sum(scores.values())
+
+print("Weather Prediction:")
+
+for condition in scores:
+    probability = scores[condition] / total
+    print(condition, "=", round(probability * 100, 2), "%")
+
+# Predict weather
+prediction = max(scores, key=scores.get)
+
+print("\nPredicted Weather:", prediction)
