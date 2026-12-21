@@ -1,0 +1,38 @@
+
+# Loan Approval System
+
+from sklearn.metrics import precision_score, recall_score, f1_score
+
+# Dataset: Income and Credit Score
+data = [
+    [50000, 750],
+    [20000, 500],
+    [60000, 800],
+    [25000, 550],
+    [45000, 700],
+    [15000, 450]
+]
+
+# Actual loan approval results
+actual = [1, 0, 1, 0, 1, 0]
+
+# Rule-based classification
+predicted = []
+
+for income, credit_score in data:
+    if income >= 30000 and credit_score >= 650:
+        predicted.append(1)
+    else:
+        predicted.append(0)
+
+# Evaluate model
+precision = precision_score(actual, predicted)
+recall = recall_score(actual, predicted)
+f1 = f1_score(actual, predicted)
+
+print("Actual Results:", actual)
+print("Predicted Results:", predicted)
+
+print("Precision:", round(precision, 2))
+print("Recall:", round(recall, 2))
+print("F1-Score:", round(f1, 2))
