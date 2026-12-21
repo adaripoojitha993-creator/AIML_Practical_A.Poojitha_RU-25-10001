@@ -1,0 +1,63 @@
+
+# Alpha-Beta Pruning
+
+# Game tree
+tree = [
+    [[3, 5], [6, 9]],
+    [[1, 2], [0, -1]],
+    [[7, 4], [5, 8]]
+]
+
+# Minimax algorithm
+def minimax(node, maximizing):
+    if isinstance(node, int):
+        return node
+
+    if maximizing:
+        return max(minimax(child, False) for child in node)
+
+    else:
+        return min(minimax(child, True) for child in node)
+
+
+# Alpha-Beta Pruning
+def alpha_beta(node, alpha, beta, maximizing):
+    if isinstance(node, int):
+        return node
+
+    if maximizing:
+        best = -100
+
+        for child in node:
+            value = alpha_beta(child, alpha, beta, False)
+            best = max(best, value)
+            alpha = max(alpha, best)
+
+            if beta <= alpha:
+                break
+
+        return best
+
+    else:
+        best = 100
+
+        for child in node:
+            value = alpha_beta(child, alpha, beta, True)
+            best = min(best, value)
+            beta = min(beta, best)
+
+            if beta <= alpha:
+                break
+
+        return best
+
+
+# Calculate results
+minimax_result = minimax(tree, True)
+
+alpha_beta_result = alpha_beta(
+    tree, -100, 100, True
+)
+
+print("Minimax Result:", minimax_result)
+print("Alpha-Beta Result:", alpha_beta_result)
