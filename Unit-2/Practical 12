@@ -1,0 +1,37 @@
+
+domains
+    position = integer
+    board = position*
+
+predicates
+    safe(position, board, integer)
+    queens(integer, board)
+    solve(integer)
+
+clauses
+    % Check queen safety
+    safe(_, [], _).
+
+    safe(Q, [H|T], Row) :-
+        Q <> H,
+        abs(Q - H) <> Row,
+        Row1 = Row + 1,
+        safe(Q, T, Row1).
+
+    % Place queens on the board
+    queens(0, []).
+
+    queens(N, [Q|Rest]) :-
+        N > 0,
+        N1 = N - 1,
+        queens(N1, Rest),
+        Q = 1,
+        safe(Q, Rest, 1).
+
+    % Solve N Queens
+    solve(N) :-
+        queens(N, Board),
+        write("Solution = ", Board).
+
+goal
+    solve(4).
