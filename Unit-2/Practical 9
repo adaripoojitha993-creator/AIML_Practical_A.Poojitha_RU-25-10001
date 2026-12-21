@@ -1,0 +1,33 @@
+
+domains
+    number = integer
+
+predicates
+    value(number, number)
+    hill_climb(number, number)
+
+clauses
+    % Function: f(x) = -(x-5)^2 + 25
+    value(X, Y) :-
+        Y = 25 - (X - 5) * (X - 5).
+
+    hill_climb(X, Y) :-
+        value(X, Y),
+        X1 = X + 1,
+        value(X1, Y1),
+        X2 = X - 1,
+        value(X2, Y2),
+        (
+            Y1 > Y ->
+            hill_climb(X1, Y1)
+            ;
+            Y2 > Y ->
+            hill_climb(X2, Y2)
+            ;
+            write("Optimum X = ", X),
+            nl,
+            write("Maximum Value = ", Y)
+        ).
+
+goal
+    hill_climb(0, 0).
