@@ -1,0 +1,27 @@
+
+domains
+    color = symbol
+
+predicates
+    color_region(color, color, color, color)
+
+clauses
+    % Assign colors to four regions
+    color_region(A, B, C, D) :-
+        A <> B,
+        A <> C,
+        B <> C,
+        B <> D,
+        C <> D.
+
+goal
+    color_region("Red", "Green", "Blue", "Red"),
+    write("Map Coloring Solution Found"),
+    nl,
+    write("Region A = Red"),
+    nl,
+    write("Region B = Green"),
+    nl,
+    write("Region C = Blue"),
+    nl,
+    write("Region D = Red").
