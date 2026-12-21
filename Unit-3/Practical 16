@@ -1,0 +1,32 @@
+
+# Semantic Network
+
+knowledge = {
+    "Dog": {"is_a": "Animal"},
+    "Cat": {"is_a": "Animal"},
+    "Animal": {"can": "Breathe"}
+}
+
+# Forward Chaining
+def forward_chaining():
+    new_facts = True
+
+    while new_facts:
+        new_facts = False
+
+        for obj, relation in knowledge.items():
+            if "is_a" in relation:
+                parent = relation["is_a"]
+
+                if parent in knowledge and "can" in knowledge[parent]:
+                    if "can" not in relation:
+                        relation["can"] = knowledge[parent]["can"]
+                        new_facts = True
+
+forward_chaining()
+
+# Display inferred knowledge
+print("Semantic Network:")
+
+for obj, relation in knowledge.items():
+    print(obj, ":", relation)
