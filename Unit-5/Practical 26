@@ -1,0 +1,31 @@
+
+# Data Scaling
+
+import numpy as np
+from sklearn.preprocessing import MinMaxScaler, StandardScaler
+
+# Original data
+data = np.array([
+    [10],
+    [20],
+    [30],
+    [40],
+    [50]
+])
+
+print("Original Data:")
+print(data)
+
+# Min-Max Scaling
+minmax = MinMaxScaler()
+normalized = minmax.fit_transform(data)
+
+print("\nMin-Max Scaled Data:")
+print(normalized)
+
+# Standardization
+standard = StandardScaler()
+standardized = standard.fit_transform(data)
+
+print("\nStandardized Data:")
+print(standardized)
