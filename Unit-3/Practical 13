@@ -1,0 +1,39 @@
+
+# Blocks World Problem
+
+# Initial arrangement
+on = {
+    "B": "A",
+    "C": "D"
+}
+
+on_table = ["A", "D"]
+clear = ["B", "C"]
+
+# Display the current state
+print("Blocks World State")
+print("On:", on)
+print("On Table:", on_table)
+print("Clear:", clear)
+
+# Check whether a block can be moved
+def is_valid_move(block, destination):
+    if block not in clear:
+        return False
+
+    if destination == "table":
+        return True
+
+    if destination in clear and block != destination:
+        return True
+
+    return False
+
+# Check a move
+block = "B"
+destination = "C"
+
+if is_valid_move(block, destination):
+    print(block, "can be placed on", destination)
+else:
+    print(block, "cannot be placed on", destination)
