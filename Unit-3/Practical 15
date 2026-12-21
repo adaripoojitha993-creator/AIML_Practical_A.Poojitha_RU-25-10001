@@ -1,0 +1,30 @@
+
+# Resolution and Unification
+
+# Knowledge Base
+facts = [
+    ("human", "Socrates"),
+    ("mortal", "Socrates")
+]
+
+# Unification function
+def unify(x, y):
+    if x == y:
+        return True
+    return False
+
+# Resolution function
+def resolution(kb, query):
+    for fact in kb:
+        if unify(fact[0], query[0]) and unify(fact[1], query[1]):
+            return True
+    return False
+
+# Query
+query = ("mortal", "Socrates")
+
+if resolution(facts, query):
+    print("Theorem proved using Resolution")
+else:
+    print("Theorem cannot be proved")
+
