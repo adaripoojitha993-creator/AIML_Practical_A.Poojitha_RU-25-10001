@@ -1,0 +1,21 @@
+
+# Car Fault Diagnosis Expert System
+
+print("Car Fault Diagnosis System")
+
+battery = input("Is the battery weak? (yes/no): ")
+fuel = input("Is the fuel empty? (yes/no): ")
+engine = input("Is the engine overheating? (yes/no): ")
+
+# IF-THEN Rules
+if battery == "yes":
+    print("Diagnosis: Battery Problem")
+
+elif fuel == "yes":
+    print("Diagnosis: Fuel Problem")
+
+elif engine == "yes":
+    print("Diagnosis: Engine Overheating")
+
+else:
+    print("Diagnosis: No common fault detected")
