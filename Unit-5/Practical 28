@@ -1,0 +1,38 @@
+
+# Bias-Variance Tradeoff
+
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.datasets import make_moons
+from sklearn.model_selection import train_test_split
+
+# Generate dataset
+X, y = make_moons(
+    n_samples=200,
+    noise=0.25,
+    random_state=42
+)
+
+# Split dataset
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y,
+    test_size=0.3,
+    random_state=42
+)
+
+# Test different tree depths
+depths = [1, 2, 5, None]
+
+for depth in depths:
+    model = DecisionTreeClassifier(
+        max_depth=depth,
+        random_state=42
+    )
+
+    model.fit(X_train, y_train)
+
+    train_accuracy = model.score(X_train, y_train)
+    test_accuracy = model.score(X_test, y_test)
+
+    print("\nTree Depth:", depth)
+    print("Training Accuracy:", round(train_accuracy, 2))
+    print("Testing Accuracy:", round(test_accuracy, 2))
