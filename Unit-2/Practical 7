@@ -1,0 +1,45 @@
+
+domains
+    node = symbol
+
+predicates
+    edge(node, node)
+    heuristic(node, integer)
+    greedy(node, node)
+    search(node, node, integer)
+
+clauses
+    % Graph connections
+    edge("A", "B").
+    edge("A", "C").
+    edge("B", "D").
+    edge("B", "E").
+    edge("C", "F").
+    edge("E", "G").
+    edge("F", "G").
+
+    % Heuristic values
+    heuristic("A", 7).
+    heuristic("B", 5).
+    heuristic("C", 4).
+    heuristic("D", 6).
+    heuristic("E", 2).
+    heuristic("F", 1).
+    heuristic("G", 0).
+
+    % Greedy search
+    greedy(Start, Goal) :-
+        search(Start, Goal, 0).
+
+    search(Goal, Goal, _) :-
+        write("Goal Found").
+
+    search(Current, Goal, _) :-
+        edge(Current, Next),
+        heuristic(Next, H),
+        write("Next Node = ", Next),
+        nl,
+        search(Next, Goal, H).
+
+goal
+    greedy("A", "G").
