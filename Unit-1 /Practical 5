@@ -1,0 +1,38 @@
+
+domains
+    student = symbol
+    marks = integer
+
+predicates
+    result(student, marks)
+    topper(student)
+    average(student)
+    fail(student)
+
+clauses
+    result("Poojitha", 90).
+    result("Rahul", 65).
+    result("Priya", 35).
+    result("Amit", 80).
+    result("Neha", 55).
+
+    topper(S) :-
+        result(S, M),
+        M >= 75.
+
+    average(S) :-
+        result(S, M),
+        M >= 40,
+        M < 75.
+
+    fail(S) :-
+        result(S, M),
+        M < 40.
+
+goal
+    topper(S),
+    write(S, " is a Topper"),
+    nl,
+    fail(F),
+    write(F, " is Failed"),
+    nl.
