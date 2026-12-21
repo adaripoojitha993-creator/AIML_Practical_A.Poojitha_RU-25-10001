@@ -1,0 +1,46 @@
+
+domains
+    node = symbol
+    path = node*
+
+predicates
+    edge(node, node)
+    bfs(node, node, path)
+    search(path, node, path)
+    member_node(node, path)
+
+clauses
+    edge("a", "b").
+    edge("a", "c").
+    edge("b", "d").
+    edge("b", "e").
+    edge("c", "f").
+    edge("e", "g").
+    edge("d", "g").
+
+    member_node(X, [X|_]).
+    member_node(X, [_|T]) :-
+        member_node(X, T).
+
+    bfs(Start, Goal, Path) :-
+        search([[Start]], Goal, RevPath),
+        reverse_path(RevPath, Path).
+
+    search([[Goal|Rest]|_], Goal, [Goal|Rest]).
+
+    search([[Current|Rest]|Queue], Goal, Path) :-
+        findall([Next,Current|Rest],
+            (edge(Current, Next),
+             not(member_node(Next, [Current|Rest]))),
+            NewPaths),
+        append(Queue, NewPaths, NewQueue),
+        search(NewQueue, Goal, Path).
+
+    reverse_path([], []).
+    reverse_path([H|T], R) :-
+        reverse_path(T, RT),
+        append(RT, [H], R).
+
+goal
+    bfs("a", "g", P),
+    write("Shortest Path = ", P).
