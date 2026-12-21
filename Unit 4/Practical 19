@@ -1,0 +1,18 @@
+
+# Bayes' Theorem - Medical Diagnosis
+
+# Given probabilities
+P_D = 0.30          # Probability of disease
+P_not_D = 0.70      # Probability of no disease
+P_Pos_D = 0.95      # Positive test if disease exists
+P_Pos_not_D = 0.08  # Positive test if no disease
+
+# Total probability of positive test
+P_Pos = (P_Pos_D * P_D) + (P_Pos_not_D * P_not_D)
+
+# Bayes' Theorem
+P_D_Pos = (P_Pos_D * P_D) / P_Pos
+
+print("Probability of positive test:", round(P_Pos, 4))
+print("Probability of disease given positive test:", round(P_D_Pos, 4))
+print("Posterior Probability:", round(P_D_Pos * 100, 2), "%")
