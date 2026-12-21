@@ -1,0 +1,41 @@
+
+domains
+    integer_list = integer*
+
+predicates
+    append_list(integer_list, integer_list, integer_list)
+    reverse_list(integer_list, integer_list)
+    member_search(integer, integer_list)
+    list_length(integer_list, integer)
+
+clauses
+    append_list([], L, L).
+    append_list([H|T], L, [H|R]) :-
+        append_list(T, L, R).
+
+    reverse_list([], []).
+    reverse_list([H|T], R) :-
+        reverse_list(T, RT),
+        append_list(RT, [H], R).
+
+    member_search(X, [X|_]).
+    member_search(X, [_|T]) :-
+        member_search(X, T).
+
+    list_length([], 0).
+    list_length([_|T], N) :-
+        list_length(T, N1),
+        N = N1 + 1.
+
+goal
+    append_list([1,2,3], [4,5], A),
+    write("Appended List = ", A),
+    nl,
+    reverse_list([1,2,3,4], R),
+    write("Reversed List = ", R),
+    nl,
+    member_search(3, [1,2,3,4]),
+    write("Element Found"),
+    nl,
+    list_length([1,2,3,4], N),
+    write("List Length = ", N).
